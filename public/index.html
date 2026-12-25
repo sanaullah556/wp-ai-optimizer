@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP AI Optimizer: scan and speed up your website</title>
+<meta name="description" content="Scan any website, get a Site Health Score with clear fixes, and optimize WordPress in one click.">
+<meta name="theme-color" content="#dff0ed">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main"><img src="img/logo.svg" alt="" width="34" height="34">WP AI Optimizer</a>
+  <nav aria-label="Main">
+    <a href="#checks">What we check</a>
+    <a href="#plugin">Plugin</a>
+    <a href="#recent" id="nav-recent" hidden>Recent scans</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Get your website optimized right now</h1>
+      <p class="lead">Enter your address to see what slows your site down. If it runs on WordPress, our plugin fixes much of it in one click.</p>
+      <form id="scan-form" class="scan-form" novalidate>
+        <label for="url">Website address</label>
+        <div class="field">
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="mysite.com" aria-describedby="form-error">
+          <button class="btn btn-main" type="submit">Scan My Website</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+      <p class="quiet">Free, with no account. <button class="linkish" id="see-sample" type="button">See a sample report</button></p>
+    </div>
+
+    <div class="demo" role="group" aria-labelledby="demo-title">
+      <div class="demo-head">
+        <h2 id="demo-title">How an example page loads</h2>
+        <p class="demo-time"><span id="demo-num">5.4</span> s</p>
+      </div>
+      <div class="fall" id="fall" aria-hidden="true"></div>
+      <p class="demo-hint">Flip a switch and watch the page get faster.</p>
+      <div class="switches" id="switches"></div>
+    </div>
+  </section>
+
+  <section id="scanning" class="scanning" hidden aria-live="polite">
+    <div class="mini" aria-hidden="true">
+      <div class="mini-bar"><i></i><i></i><i></i></div>
+      <div class="mini-body"><b class="w1"></b><b class="w2"></b><b class="pic"></b><b class="w3"></b><b class="w4"></b><span class="beam"></span></div>
+    </div>
+    <div>
+      <h2>Scanning <span id="scan-host"></span></h2>
+      <ol id="stages" class="stages">
+        <li data-stage="connect">Opening the website</li>
+        <li data-stage="page">Reading the page</li>
+        <li data-stage="files">Weighing images, scripts and styles <span id="file-count"></span></li>
+        <li data-stage="score">Working out the score</li>
+      </ol>
+      <button class="btn btn-soft" id="cancel" type="button">Stop scan</button>
+    </div>
+  </section>
+
+  <section id="report" class="report" hidden tabindex="-1" aria-label="Scan report"></section>
+
+  <section id="checks" class="checks">
+    <div class="wide-head">
+      <h2>What we check</h2>
+      <p>The scanner opens your page like a visitor would, then compares it with these targets.</p>
+    </div>
+    <dl class="targets">
+      <div class="t-speed"><dt>Speed</dt><dd>First answer under 600 ms</dd><dd>Page under 1.5 MB</dd><dd>50 files or fewer</dd></div>
+      <div class="t-images"><dt>Images</dt><dd>No image over 200 KB</dd><dd>Lazy load below the first screen</dd><dd>WebP or AVIF format</dd></div>
+      <div class="t-code"><dt>Scripts and code</dt><dd>No scripts in the way</dd><dd>12 script files or fewer</dd><dd>Compact page code</dd></div>
+      <div class="t-cache"><dt>Caching</dt><dd>Page cache on</dd><dd>Files kept for a week or more</dd><dd>Compression on</dd></div>
+      <div class="t-basics"><dt>Basics and safety</dt><dd>HTTPS on every file</dd><dd>Ready for phones</dd><dd>Title, description and image text</dd></div>
+    </dl>
+  </section>
+
+  <section id="plugin" class="plugin">
+    <div class="plugin-copy">
+      <h2>One plugin does the work</h2>
+      <p>Install it on your WordPress site and press one button. If something looks wrong, one more click puts everything back.</p>
+      <ol class="steps">
+        <li>Make a backup of your site.</li>
+        <li>In WordPress, open Plugins, then Add New, then Upload Plugin, and choose the zip.</li>
+        <li>Open AI Optimizer in the menu and press Optimize my site.</li>
+      </ol>
+      <a class="btn btn-main" href="downloads/wp-ai-optimizer.zip" download>Download the plugin</a>
+      <p class="quiet">Needs WordPress 6.3 and PHP 7.4 or newer.</p>
+    </div>
+    <ul class="does">
+      <li><strong>Lazy load</strong> Images wait until someone scrolls to them.</li>
+      <li><strong>Page cache</strong> Visitors get a ready copy. Carts and logged-in users are left out.</li>
+      <li><strong>Minify</strong> Spare spaces and comments leave the page code.</li>
+      <li><strong>Slower heartbeat</strong> The dashboard checks in once a minute, which eases the load on your server.</li>
+      <li><strong>WebP uploads</strong> New photos are saved in a smaller format.</li>
+      <li><strong>Browser cache</strong> Returning visitors reuse files they already have.</li>
+      <li><strong>Defer scripts</strong> Text and images appear first. Off until you choose it, because it needs a quick test.</li>
+    </ul>
+  </section>
+
+  <section id="recent" class="recent" hidden>
+    <div class="wide-head"><h2>Recent scans</h2><p>Saved in this browser only. <button class="linkish" id="clear-recent" type="button">Clear the list</button></p></div>
+    <ul id="recent-list"></ul>
+  </section>
+
+  <section class="faq">
+    <h2>Good to know</h2>
+    <div>
+      <details><summary>Will a scan change my website?</summary><p>No. A scan only visits the page and measures its files. Changes happen only through the plugin, when you choose them.</p></details>
+      <details><summary>Does it work without WordPress?</summary><p>Yes. Every site gets a score and clear steps. One-click optimization needs WordPress.</p></details>
+      <details><summary>Why is my score different from other tools?</summary><p>Every tool checks different things. This score covers one page, measured from our server. Use it to compare your own site before and after a change.</p></details>
+      <details><summary>What if the plugin causes a problem?</summary><p>Press Undo last change on the plugin page, or deactivate the plugin. Your original images and posts are not changed.</p></details>
+    </div>
+  </section>
+</main>
+<footer><span class="brand"><img src="img/logo.svg" alt="" width="26" height="26">WP AI Optimizer</span><p>Not affiliated with WordPress.org.</p></footer>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>
