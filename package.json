@@ -1,0 +1,9 @@
+{
+  "name": "wp-ai-optimizer",
+  "version": "1.0.0",
+  "description": "Scans a website, scores its health and optimizes WordPress through a companion plugin.",
+  "main": "server.js",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
